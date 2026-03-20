@@ -11,22 +11,22 @@ async function fixIndex() {
 
         const collection = mongoose.connection.collection('teachers');
         
-        console.log("Attempting to drop 'email_1' index...");
+        // console.log("Attempting to drop 'email_1' index...");
         try {
             await collection.dropIndex('email_1');
-            console.log("SUCCESS: Index 'email_1' dropped successfully.");
+            // console.log("SUCCESS: Index 'email_1' dropped successfully.");
         } catch (err) {
             if (err.code === 27) {
-                console.log("Index 'email_1' not found. It might have already been dropped.");
+                // console.log("Index 'email_1' not found. It might have already been dropped.");
             } else {
                 console.error("Error dropping index:", err.message);
             }
         }
 
-        console.log("Done.");
+        // console.log("Done.");
         process.exit(0);
     } catch (error) {
-        console.error("Script failed:", error);
+        // console.error("Script failed:", error);
         process.exit(1);
     }
 }

@@ -90,19 +90,19 @@ router.post('/register', async (req, res) => {
             role: role || 'student'
         });
     } catch (error) {
-        console.error("Register Error", error);
+        // console.error("Register Error", error);
         res.status(500).json({ message: error.message || "Error registering user" });
     }
 });
 
 router.post('/login', async (req, res) => {
     const { username, password, role, secretKey } = req.body;
-    console.log(`[LOGIN ATTEMPT] Username: ${username}, Role requested: ${role}`);
+    // console.log(`[LOGIN ATTEMPT] Username: ${username}, Role requested: ${role}`);
 
     try {
         if (role === 'admin') {
              if (secretKey !== process.env.ADMIN_SECRET_KEY) {
-                console.log("[LOGIN FAIL] Invalid Admin Secret Key");
+                // console.log("[LOGIN FAIL] Invalid Admin Secret Key");
                 return res.status(403).json({ message: "Invalid Admin Secret Key" });
             }
             // Proceed to admin login check
@@ -116,17 +116,25 @@ router.post('/login', async (req, res) => {
         }
 
         if (!user) {
-            console.log("[LOGIN FAIL] User not found");
+            // console.log("[LOGIN FAIL] User not found");
             return res.status(401).json({
                 message: 'Invalid credentials',
             });
         }
-        console.log(`[LOGIN DETAILS] Found user: ${user.username}, Role: ${user.role}`);
+        
+        // Ensure the db user's role matches the requested role (unless logging in as admin)
+        if (role !== 'admin' && user.role !== role) {
+             return res.status(401).json({ 
+                 message: 'Invalid role selected for this user' 
+             });
+        }
+
+        // console.log(`[LOGIN DETAILS] Found user: ${user.username}, Role: ${user.role}`);
 
         const isPassword = password === user.password; // Plain text comparison for now
 
         if (!isPassword) {
-            console.log("[LOGIN FAIL] Password mismatch");
+            // console.log("[LOGIN FAIL] Password mismatch");
             return res.status(401).json({
                 message: 'Invalid password',
             });
@@ -154,7 +162,7 @@ router.post('/login', async (req, res) => {
             role: (role === 'admin') ? 'admin' : (user.role || 'student')
         });
     } catch (error) {
-         console.error("Login Error", error);
+        //  console.error("Login Error", error);
          res.status(500).json({ message: "Error logging in" });
     }
 });

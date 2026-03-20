@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 
 import { useNavigate } from 'react-router-dom';
-
 const Home = ({ onLogout, role }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -38,12 +37,15 @@ const Home = ({ onLogout, role }) => {
   const isAdmin = role === 'admin';
 
   return (
-    <div className="min-h-screen bg-black text-white selection:bg-red-500 selection:text-white pb-20 relative overflow-hidden">
+    <div className="min-h-screen text-white selection:bg-red-500 selection:text-white relative">
+
        {/* Background Elements */}
-       <div className="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+       <div className="fixed top-0 left-0 w-full h-full overflow-hidden -z-20 pointer-events-none bg-black">
           <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-red-900/10 rounded-full blur-[150px]"></div>
           <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-red-800/10 rounded-full blur-[150px]"></div>
        </div>
+
+
 
       {/* Navbar */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-black/50 backdrop-blur-md border-b border-white/5">
@@ -169,6 +171,7 @@ const Home = ({ onLogout, role }) => {
           </div>
 
         </div>
+
       </main>
     </div>
   );

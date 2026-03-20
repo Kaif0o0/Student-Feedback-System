@@ -33,13 +33,30 @@ router.get('/teachers-list', async (req, res) => {
 });
 
 // Teacher Feedback
-router.post('/teacher', async (req, res) => {
+router.post('/teacher', verifyToken, async (req, res) => {
     try {
+        const { teacherId } = req.body;
+        const userId = req.user.id; // From verifyToken
+
+        console.log("--- Debug Teacher Feedback ---");
+        console.log("Request Body:", req.body);
+        console.log("User ID from Token:", userId);
+        console.log("Teacher ID:", teacherId);
+
+        const existingFeedback = await TeacherFeedback.findOne({ teacherId, userId });
+        console.log("Existing Feedback Found:", existingFeedback);
+
+        if (existingFeedback) {
+            console.log("Duplicate found! Rejecting.");
+            return res.status(400).json({ message: 'You have already reviewed this teacher' });
+        }
+
         // Now expects teacherId in body
-        await TeacherFeedback.create(req.body);
+        const newFeedback = await TeacherFeedback.create({ ...req.body, userId });
+        console.log("New Feedback Created:", newFeedback._id);
         res.status(201).json({ message: 'Teacher feedback submitted' });
     } catch (error) {
-        console.error(error); // Log for debugging
+        console.error("Error submitting feedback:", error); // Log for debugging
         res.status(500).json({ message: 'Error submitting teacher feedback' });
     }
 });
@@ -59,9 +76,17 @@ router.get('/teacher', async (req, res) => {
 });
 
 // Faculty Feedback
-router.post('/faculty', async (req, res) => {
+router.post('/faculty', verifyToken, async (req, res) => {
     try {
-        await FacultyFeedback.create(req.body);
+        const { department } = req.body;
+        const userId = req.user.id;
+
+        const existingFeedback = await FacultyFeedback.findOne({ department, userId });
+        if (existingFeedback) {
+            return res.status(400).json({ message: 'You have already reviewed this department' });
+        }
+
+        await FacultyFeedback.create({ ...req.body, userId });
         res.status(201).json({ message: 'Faculty feedback submitted' });
     } catch (error) {
         res.status(500).json({ message: 'Error submitting faculty feedback' });
@@ -78,9 +103,17 @@ router.get('/faculty', async (req, res) => {
 });
 
 // Course Feedback
-router.post('/course', async (req, res) => {
+router.post('/course', verifyToken, async (req, res) => {
     try {
-        await CourseFeedback.create(req.body);
+        const { courseName } = req.body;
+        const userId = req.user.id;
+
+        const existingFeedback = await CourseFeedback.findOne({ courseName, userId });
+        if (existingFeedback) {
+            return res.status(400).json({ message: 'You have already reviewed this course' });
+        }
+
+        await CourseFeedback.create({ ...req.body, userId });
         res.status(201).json({ message: 'Course feedback submitted' });
     } catch (error) {
         res.status(500).json({ message: 'Error submitting course feedback' });
@@ -171,7 +204,7 @@ router.get('/teacher-dashboard', verifyToken, async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Dashboard Error", error);
+        // console.error("Dashboard Error", error);
         res.status(500).json({ message: "Error fetching dashboard data" });
     }
 });

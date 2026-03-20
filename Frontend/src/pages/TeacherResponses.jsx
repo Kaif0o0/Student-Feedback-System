@@ -14,7 +14,7 @@ const TeacherResponses = ({ onBack }) => {
         const userRes = await fetch(import.meta.env.VITE_API_BASE_URL + '/auth/user', { credentials: 'include' });
         if (userRes.ok) {
             const userData = await userRes.json();
-            console.log("TeacherResponses - User Data:", userData); // Debug
+            // console.log("TeacherResponses - User Data:", userData); // Debug
             if (userData.role === 'admin') setIsAdmin(true);
         }
 
@@ -32,7 +32,7 @@ const TeacherResponses = ({ onBack }) => {
            setFeedbacks(data);
         }
       } catch (err) {
-        console.error(err);
+        // console.error(err);
       } finally {
         setLoading(false);
       }
@@ -54,7 +54,7 @@ const TeacherResponses = ({ onBack }) => {
               alert("Failed to delete review");
           }
       } catch (err) {
-          console.error("Delete error", err);
+        //   console.error("Delete error", err);
           alert("Error deleting review");
       }
   };

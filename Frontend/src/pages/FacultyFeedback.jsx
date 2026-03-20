@@ -22,6 +22,7 @@ const FacultyFeedback = ({ onBack }) => {
         headers: {
           'Content-Type': 'application/json',
         },
+        credentials: 'include', // Send cookies
         body: JSON.stringify(formData),
       });
 
@@ -29,7 +30,8 @@ const FacultyFeedback = ({ onBack }) => {
         alert('Feedback submitted successfully!');
         onBack();
       } else {
-        alert('Failed to submit feedback.');
+        const errorData = await response.json();
+        alert(errorData.message || 'Failed to submit feedback.');
       }
     } catch (error) {
       alert('Error submitting feedback.');

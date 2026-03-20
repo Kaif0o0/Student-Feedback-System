@@ -71,13 +71,15 @@ const TeacherFeedback = ({ onBack }) => {
       const res = await fetch(import.meta.env.VITE_API_BASE_URL + '/feedback/teacher', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        credentials: 'include', // Send cookies
         body: JSON.stringify(formData)
       });
       if (res.ok) {
         alert('Feedback submitted!');
         onBack();
       } else {
-        alert('Error submitting feedback');
+        const errorData = await res.json();
+        alert(errorData.message || 'Error submitting feedback');
       }
     } catch (err) {
       console.error(err);

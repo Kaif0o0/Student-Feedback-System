@@ -2,11 +2,7 @@ require('dotenv').config();
 const app = require('./src/app');
 const ConnectDb = require("./src/db/db");
 
-const seedTeachers = require('./src/scripts/seedTeachers');
-
-ConnectDb().then(() => {
-    seedTeachers();
-});
+ConnectDb();
 
 const PORT = process.env.PORT || 3000;
 
